@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EBC Trading Competitions — Activities</title>
+<style>
+  :root {
+    --burgundy: #6B0F2B;
+    --burgundy-light: #8B1535;
+    --burgundy-pale: #F7EEF1;
+    --cream: #F5F0E8;
+    --cream-dark: #EDE6D8;
+    --ink: #1A1410;
+    --ink-mid: #4A3F38;
+    --ink-light: #8A7E77;
+    --ink-faint: #BEB5AE;
+    --white: #FFFFFF;
+    --border: rgba(26,20,16,0.10);
+    --border-strong: rgba(26,20,16,0.18);
+    --gold: #C4962A;
+    --gold-pale: #FBF5E5;
+    --teal: #0E6B5E;
+    --teal-pale: #EAF4F2;
+    --green: #2D6A3F;
+    --green-pale: #EBF5EE;
+    --amber: #7A4F0D;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { font-size: 16px; }
+  body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background: var(--white);
+    color: var(--ink);
+    line-height: 1.6;
+  }
+
+  /* NAV - same as newsroom */
+  .nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--white);
+    border-bottom: 0.5px solid var(--border-strong);
+    display: flex; align-items: center;
+    padding: 0 40px; height: 56px; gap: 32px;
+  }
+  .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; flex-shrink: 0; }
+  .logo-lockup { display: flex; align-items: center; gap: 8px; }
+  .logo-circle { width: 32px; height: 32px; border-radius: 50%; border: 1.5px solid var(--burgundy); display: flex; align-items: center; justify-content: center; }
+  .logo-text { font-family: 'Georgia', serif; font-size: 13px; font-weight: normal; color: var(--ink); letter-spacing: 0.02em; line-height: 1.2; }
+  .logo-text span { display: block; font-size: 9px; color: var(--ink-light); letter-spacing: 0.08em; text-transform: uppercase; }
+  .barca-badge { border-left: 0.5px solid var(--border); padding-left: 10px; margin-left: 2px; font-size: 9px; color: var(--ink-light); letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.3; }
+  .nav-links { display: flex; gap: 24px; flex: 1; font-family: 'Arial', sans-serif; font-size: 13px; }
+  .nav-links a { text-decoration: none; color: var(--ink-mid); }
+  .nav-links a.active { color: var(--burgundy); border-bottom: 1.5px solid var(--burgundy); padding-bottom: 2px; }
+  .nav-actions { display: flex; gap: 10px; align-items: center; }
+  .btn-fca { font-family: 'Arial', sans-serif; font-size: 12px; border: 0.5px solid var(--burgundy); color: var(--burgundy); padding: 6px 14px; border-radius: 2px; text-decoration: none; }
+  .btn-reg { font-family: 'Arial', sans-serif; font-size: 12px; background: var(--burgundy); color: var(--white); padding: 6px 16px; border-radius: 2px; text-decoration: none; }
+
+  /* PAGE TABS */
+  .page-tabs {
+    background: var(--cream);
+    border-bottom: 0.5px solid var(--border-strong);
+    padding: 0 40px;
+    display: flex; gap: 0;
+  }
+  .pt { font-family: 'Arial', sans-serif; font-size: 12px; letter-spacing: 0.04em; padding: 13px 18px 11px; color: var(--ink-light); border-bottom: 2px solid transparent; cursor: pointer; white-space: nowrap; }
+  .pt.active { color: var(--burgundy); font-weight: 600; border-bottom-color: var(--burgundy); background: var(--white); }
+
+  /* COMPLIANCE NOTICE */
+  .compliance {
+    background: var(--cream-dark);
+    border-bottom: 0.5px solid var(--border);
+    padding: 10px 40px;
+    font-family: 'Arial', sans-serif;
+    font-size: 11px; color: var(--ink-mid);
+    display: flex; align-items: center; gap: 10px;
+    line-height: 1.5;
+  }
+  .compliance-icon { font-size: 14px; flex-shrink: 0; }
+
+  /* HERO */
+  .comp-hero {
+    background: var(--ink);
+    color: var(--white);
+    padding: 52px 40px 44px;
+    position: relative; overflow: hidden;
+  }
+  .comp-hero::before {
+    content: '$1,000,000';
+    position: absolute; right: -20px; top: 50%;
+    transform: translateY(-50%);
+    font-size: 120px; font-family: 'Georgia', serif;
+    color: rgba(255,255,255,0.04);
+    white-space: nowrap; pointer-events: none;
+    letter-spacing: -0.04em;
+    line-height: 1;
+  }
+  .hero-inner {
+    display: grid; grid-template-columns: 1fr 340px;
+    gap: 48px; align-items: start;
+    position: relative; z-index: 1;
+  }
+  .hero-eyebrow {
+    font-family: 'Arial', sans-serif; font-size: 10px;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 16px;
+  }
+  .hero-title {
+    font-size: 38px; font-weight: normal; line-height: 1.2;
+    letter-spacing: -0.02em; margin-bottom: 16px;
+    color: var(--white);
+  }
+  .hero-title em { font-style: italic; color: var(--gold); }
+  .hero-desc {
+    font-family: 'Arial', sans-serif; font-size: 14px;
+    color: rgba(255,255,255,0.65); line-height: 1.65;
+    margin-bottom: 24px; max-width: 460px;
+  }
+  .hero-trust-note {
+    font-family: 'Arial', sans-serif; font-size: 11px;
+    color: rgba(255,255,255,0.40); line-height: 1.5;
+    padding-top: 14px; border-top: 0.5px solid rgba(255,255,255,0.12);
+    max-width: 460px;
+  }
+  /* hero stats */
+  .hero-stats {
+    display: grid; grid-template-rows: auto auto;
+    gap: 12px;
+  }
+  .hs-card {
+    background: rgba(255,255,255,0.06);
+    border: 0.5px solid rgba(255,255,255,0.12);
+    padding: 18px 20px;
+  }
+  .hs-n {
+    font-family: 'Georgia', serif; font-size: 36px;
+    font-weight: normal; color: var(--gold);
+    line-height: 1; margin-bottom: 4px;
+    letter-spacing: -0.02em;
+  }
+  .hs-l {
+    font-family: 'Arial', sans-serif; font-size: 11px;
+    color: rgba(255,255,255,0.50); letter-spacing: 0.06em;
+    text-transform: uppercase; line-height: 1.3;
+  }
+  .hs-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .hs-sm {
+    background: rgba(255,255,255,0.04);
+    border: 0.5px solid rgba(255,255,255,0.10);
+    padding: 12px 14px;
+  }
+  .hs-sm-n {
+    font-family: 'Georgia', serif; font-size: 20px;
+    color: var(--white); margin-bottom: 3px;
+  }
+  .hs-sm-l {
+    font-family: 'Arial', sans-serif; font-size: 9px;
+    color: rgba(255,255,255,0.40); letter-spacing: 0.07em; text-transform: uppercase;
+  }
+
+  /* SECTION WRAP */
+  .section-wrap { padding: 40px 40px; }
+  .section-wrap + .section-wrap { padding-top: 0; }
+
+  /* SECTION HEADING */
+  .sh {
+    font-family: 'Arial', sans-serif; font-size: 10px;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--ink-light);
+    margin-bottom: 20px; padding-bottom: 12px;
+    border-bottom: 0.5px solid var(--border-strong);
+    display: flex; justify-content: space-between; align-items: baseline;
+  }
+  .sh a { font-size: 11px; color: var(--burgundy); text-decoration: none; letter-spacing: 0.02em; }
+
+  /* TRACK CARDS */
+  .tracks { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 32px; }
+  .track {
+    border: 0.5px solid var(--border-strong);
+    padding: 24px;
+    position: relative;
+  }
+  .track-badge {
+    position: absolute; top: 16px; right: 16px;
+    font-family: 'Arial', sans-serif; font-size: 9px;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 3px 8px; border-radius: 1px;
+  }
+  .badge-elite { background: var(--gold-pale); color: var(--amber); border: 0.5px solid var(--gold); }
+  .badge-rising { background: var(--burgundy-pale); color: var(--burgundy); border: 0.5px solid var(--burgundy); }
+  .track-name {
+    font-size: 20px; font-weight: normal;
+    color: var(--ink); margin-bottom: 6px;
+  }
+  .track-sub {
+    font-family: 'Arial', sans-serif; font-size: 12px;
+    color: var(--ink-light); margin-bottom: 20px; line-height: 1.5;
+  }
+  .track-prize-main {
+    font-family: 'Georgia', serif; font-size: 32px;
+    color: var(--burgundy); letter-spacing: -0.02em;
+    margin-bottom: 4px;
+  }
+  .track-prize-label {
+    font-family: 'Arial', sans-serif; font-size: 11px;
+    color: var(--ink-light); margin-bottom: 16px;
+  }
+  .prize-list { margin-bottom: 20px; }
+  .pl-row {
+    display: flex; justify-content: space-between;
+    font-family: 'Arial', sans-serif; font-size: 12px;
+    padding: 5px 0; border-bottom: 0.5px solid var(--border);
+    color: var(--ink-mid);
+  }
+  .pl-row:last-child { border-bottom: none; }
+  .pl-amt { font-weight: 600; color: var(--ink); }
+  .track-req {
+    background: var(--cream); padding: 12px 14px;
+    margin-bottom: 16px;
+    font-family: 'Arial', sans-serif; font-size: 11px;
+    color: var(--ink-mid); line-height: 1.6;
+  }
+  .track-req strong { color: var(--ink); display: block; margin-bottom: 3px; font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; }
+  .track-cta {
+    display: block; text-align: center;
+    background: var(--burgundy); color: var(--white);
+    font-family: 'Arial', sans-serif; font-size: 12px;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    padding: 11px 0; text-decoration: none;
+    transition: background 0.2s;
+  }
+  .track-cta:hover { background: var(--burgundy-light); }
+  .track-cta.outline {
+    background: var(--white); color: var(--burgundy);
+    border: 0.5px solid var(--burgundy);
+  }
+  .track-cta.outline:hover { background: var(--burgundy-pale); }
+
+  /* LIVE LEADERBOARD */
+  .lb-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .lb-block {
+    border: 0.5px solid var(--border-strong);
+    background: var(--white);
+  }
+  .lb-head {
+    background: var(--ink); color: var(--white);
+    padding: 12px 16px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .lb-head-title {
+    font-family: 'Arial', sans-serif; font-size: 11px;
+    font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+    color: var(--white);
+  }
+  .lb-timer {
+    font-family: 'Arial', sans-serif; font-size: 10px;
+    color: var(--gold);
+  }
+  .lb-row {
+    display: flex; align-items: center; gap: 10px;
+    padding: 9px 14px;
+    border-bottom: 0.5px solid var(--border);
+    transition: background 0.15s;
+  }
+  .lb-row:hover { background: var(--cream); }
+  .lb-row:last-of-type { border-bottom: none; }
+  .lb-rank { font-family: 'Arial', sans-serif; font-size: 12px; font-weight: 600; color: var(--ink-light); width: 18px; flex-shrink: 0; }
+  .lb-rank.gold { color: var(--gold); }
+  .lb-rank.silver { color: var(--ink-mid); }
+  .lb-rank.bronze { color: #A0522D; }
+  .lb-flag { font-size: 13px; flex-shrink: 0; }
+  .lb-name { font-family: 'Arial', sans-serif; font-size: 12px; color: var(--ink); flex: 1; }
+  .lb-val { font-family: 'Arial', sans-serif; font-size: 12px; font-weight: 600; flex-shrink: 0; }
+  .lb-val.profit { color: var(--teal); }
+  .lb-val.ror { color: var(--burgundy); }
+  .follow-btn {
+    font-family: 'Arial', sans-serif; font-size: 10px;
+    color: var(--burgundy); border: 0.5px solid var(--burgundy);
+    padding: 3px 8px; border-radius: 1px; flex-shrink: 0;
+    cursor: pointer; transition: all 0.15s; white-space: nowrap;
+  }
+  .follow-btn:hover { background: var(--burgundy); color: var(--white); }
+  .lb-footer2 {
+    padding: 9px 14px; border-top: 0.5px solid var(--border);
+    font-family: 'Arial', sans-serif; font-size: 11px;
+    color: var(--burgundy); display: flex; justify-content: space-between;
+    background: var(--cream);
+  }
+  .lb-footer2 a { color: var(--burgundy); text-decoration: none; }
+
+  /* PAST RESULTS */
+  .past-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .past-card {
+    border: 0.5px solid var(--border); padding: 20px;
+    display: flex; flex-direction: column; gap: 0;
+  }
+  .past-season {
+    font-family: 'Arial', sans-serif; font-size: 9px;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--ink-light); margin-bottom: 8px;
+  }
+  .past-title {
+    font-size: 15px; font-weight: normal;
+    color: var(--ink); margin-bottom: 4px; line-height: 1.35;
+  }
+  .past-stat {
+    font-family: 'Georgia', serif; font-size: 28px;
+    color: var(--burgundy); margin-bottom: 4px; letter-spacing: -0.02em;
+  }
+  .past-stat-label {
+    font-family: 'Arial', sans-serif; font-size: 10px;
+    color: var(--ink-light); margin-bottom: 14px; line-height: 1.4;
+  }
+  .past-meta {
+    font-family: 'Arial', sans-serif; font-size: 11px;
+    color: var(--ink-mid); line-height: 1.55; flex: 1;
+    margin-bottom: 14px;
+  }
+  .past-links { display: flex; gap: 12px; align-items: center; }
+  .past-link {
+    font-family: 'Arial', sans-serif; font-size: 11px;
+    color: var(--burgundy); text-decoration: none;
+  }
+  .past-link:hover { text-decoration: underline; }
+  .past-signal {
+    font-family: 'Arial', sans-serif; font-size: 10px;
+    background: var(--teal-pale); color: var(--teal);
+    padding: 3px 8px; border-radius: 1px; letter-spacing: 0.04em;
+    display: flex; align-items: center; gap: 4px;
+  }
+  .signal-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--teal); animation: pulse 1.5s ease-in-out infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  /* COPY BRIDGE */
+  .copy-bridge {
+    background: var(--cream);
+    border: 0.5px solid var(--border);
+    padding: 28px 32px;
+    display: grid; grid-template-columns: 1fr auto;
+    gap: 24px; align-items: center;
+  }
+  .cb-title {
+    font-size: 18px; font-weight: normal;
+    color: var(--ink); margin-bottom: 6px;
+  }
+  .cb-desc {
+    font-family: 'Arial', sans-serif; font-size: 13px;
+    color: var(--ink-mid); line-height: 1.6;
+  }
+  .cb-cta-wrap { display: flex; flex-direction: column; gap: 8px; align-items: flex-end; }
+  .cb-cta {
+    font-family: 'Arial', sans-serif; font-size: 12px;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 10px 22px; text-decoration: none; border-radius: 1px;
+    white-space: nowrap;
+  }
+  .cb-cta-primary { background: var(--burgundy); color: var(--white); }
+  .cb-cta-secondary { border: 0.5px solid var(--border-strong); color: var(--ink-mid); }
+  .cb-note { font-family: 'Arial', sans-serif; font-size: 10px; color: var(--ink-light); text-align: right; }
+
+  /* REFERRAL */
+  .ref-block {
+    border: 0.5px solid var(--border-strong);
+    padding: 24px; display: grid;
+    grid-template-columns: 1fr 1fr; gap: 32px;
+    align-items: start;
+  }
+  .ref-title { font-size: 20px; font-weight: normal; margin-bottom: 8px; }
+  .ref-desc { font-family: 'Arial', sans-serif; font-size: 13px; color: var(--ink-mid); line-height: 1.6; margin-bottom: 16px; }
+  .ref-cta { display: inline-block; background: var(--burgundy); color: var(--white); font-family: 'Arial', sans-serif; font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; padding: 9px 20px; text-decoration: none; border-radius: 1px; }
+  .ref-tiers { display: flex; flex-direction: column; gap: 10px; }
+  .ref-tier {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 12px 16px; background: var(--cream);
+    border: 0.5px solid var(--border);
+    font-family: 'Arial', sans-serif; font-size: 12px;
+  }
+  .ref-tier-name { color: var(--ink); }
+  .ref-tier-amt { font-size: 18px; font-weight: normal; font-family: 'Georgia', serif; color: var(--burgundy); }
+
+  /* RULES */
+  .rules-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .rule-item {
+    background: var(--cream); padding: 14px 16px;
+    font-family: 'Arial', sans-serif; font-size: 12px;
+    color: var(--ink-mid); line-height: 1.55;
+  }
+  .rule-item strong { color: var(--ink); display: block; margin-bottom: 3px; font-size: 11px; }
+
+  /* DISCLAIMER */
+  .disclaimer {
+    background: var(--cream-dark);
+    border-top: 0.5px solid var(--border);
+    padding: 16px 40px;
+    font-family: 'Arial', sans-serif; font-size: 10px;
+    color: var(--ink-light); line-height: 1.65;
+  }
+
+  @media (max-width: 900px) {
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero-stats { display: none; }
+    .tracks { grid-template-columns: 1fr; }
+    .lb-wrap { grid-template-columns: 1fr; }
+    .past-grid { grid-template-columns: 1fr; }
+    .copy-bridge { grid-template-columns: 1fr; }
+    .ref-block { grid-template-columns: 1fr; }
+    .nav-links { display: none; }
+    .section-wrap { padding: 24px 20px; }
+    .comp-hero { padding: 36px 20px 32px; }
+    .hero-title { font-size: 28px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .signal-dot { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="#" class="nav-logo">
+    <div class="logo-lockup">
+      <div class="logo-circle">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+          <path d="M9 2L11.5 7H16L12.5 10.5L14 15.5L9 12.5L4 15.5L5.5 10.5L2 7H6.5Z" fill="none" stroke="#6B0F2B" stroke-width="1.2" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="logo-text">EBC Financial Group<span>London · Sydney · Tokyo</span></div>
+    </div>
+    <div class="barca-badge">Official Partner<br>FC Barcelona</div>
+  </a>
+  <nav class="nav-links">
+    <a href="#">Trading</a>
+    <a href="#">Academy</a>
+    <a href="#">About EBC</a>
+    <a href="#">Newsroom</a>
+    <a href="#" class="active">Activities</a>
+    <a href="#">Copy Trading</a>
+  </nav>
+  <div class="nav-actions">
+    <a href="#" class="btn-fca">FCA Account</a>
+    <a href="#" class="btn-reg">Register ↗</a>
+  </div>
+</nav>
+
+<!-- ACTIVITY TABS -->
+<div class="page-tabs">
+  <div class="pt">Market Activities</div>
+  <div class="pt">Offline Events</div>
+  <div class="pt active">Trading Competitions</div>
+</div>
+
+<!-- COMPLIANCE NOTICE -->
+<div class="compliance">
+  <span class="compliance-icon">ℹ</span>
+  <span>Competition results are historical and independently auditable. Past performance does not guarantee future returns. All trading involves risk. Signal management fees are earned by signal providers when followers copy their trades — they do not represent guaranteed income. EBC Financial Group (UK) Ltd is authorised and regulated by the FCA (Ref. 927552).</span>
+</div>
+
+<!-- HERO -->
+<section class="comp-hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow">EBC Million Dollar Trading Competition · Season 3 · Live now</div>
+      <h1 class="hero-title">
+        The world's highest-prize<br>trading competition.<br>
+        <em>$1,265,000</em> on the table.
+      </h1>
+      <p class="hero-desc">
+        Two tracks, two prize pools, one global stage. Every participating account is registered as a live signal in EBC's copy-trading community — making every trade transparent, observable, and followable.
+      </p>
+      <div class="hero-trust-note">
+        Results from S1 &amp; S2 are independently auditable via EBC's copy-trading signal history. All S2 champion strategies remain live and followable today. FCA regulated · Client funds held at Barclays · FC Barcelona official partner.
+      </div>
+    </div>
+    <div class="hero-stats">
+      <div class="hs-card">
+        <div class="hs-n">11,630.98%</div>
+        <div class="hs-l">S2 champion return<br>in 30 trading days — verified</div>
+      </div>
+      <div class="hs-grid">
+        <div class="hs-sm">
+          <div class="hs-sm-n">324</div>
+          <div class="hs-sm-l">Profitable<br>accounts (S2)</div>
+        </div>
+        <div class="hs-sm">
+          <div class="hs-sm-n">3,472%</div>
+          <div class="hs-sm-l">Top-10 average<br>return (S2)</div>
+        </div>
+        <div class="hs-sm">
+          <div class="hs-sm-n">$1.26M</div>
+          <div class="hs-sm-l">Total prize<br>pool S3</div>
+        </div>
+        <div class="hs-sm">
+          <div class="hs-sm-n">8 days</div>
+          <div class="hs-sm-l">Remaining<br>in S3</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRACK SELECTION -->
+<div class="section-wrap">
+  <div class="sh">Choose your track<span>Both tracks run simultaneously · One registration per track</span></div>
+  <div class="tracks">
+    <!-- Elite Championship -->
+    <div class="track">
+      <div class="track-badge badge-elite">Elite Championship</div>
+      <h2 class="track-name">Elite Championship</h2>
+      <p class="track-sub">Ranked by net profit. For experienced traders with serious capital allocation.</p>
+      <div class="track-prize-main">$1,000,000</div>
+      <div class="track-prize-label">1st place — trading account (or $200,000 cash)<br>Total pool: $265,000+ in prizes</div>
+      <div class="prize-list">
+        <div class="pl-row"><span>🥇 1st place</span><span class="pl-amt">$1,000,000 account <em style="font-style:normal; font-size:10px; color:var(--ink-light);">or $200k cash</em></span></div>
+        <div class="pl-row"><span>🥈 2nd place</span><span class="pl-amt">$30,000</span></div>
+        <div class="pl-row"><span>🥉 3rd place</span><span class="pl-amt">$10,000</span></div>
+        <div class="pl-row"><span>4–5th place</span><span class="pl-amt">$5,000 each</span></div>
+        <div class="pl-row"><span>6–10th place</span><span class="pl-amt">$3,000 each</span></div>
+      </div>
+      <div class="track-req">
+        <strong>Entry requirements</strong>
+        New STD or PRO account · Equity $10,000–$200,000 · Max 100 lots open · Must register as a copy-trading signal account
+      </div>
+      <a href="#" class="track-cta">Enter Elite Championship →</a>
+    </div>
+    <!-- Rising Star -->
+    <div class="track">
+      <div class="track-badge badge-rising">Rising Star</div>
+      <h2 class="track-name">Rising Star</h2>
+      <p class="track-sub">Ranked by rate of return. For emerging traders proving their edge with any capital size.</p>
+      <div class="track-prize-main">$30,000</div>
+      <div class="track-prize-label">1st place cash prize<br>Total pool: $47,000 in prizes</div>
+      <div class="prize-list">
+        <div class="pl-row"><span>🥇 1st place</span><span class="pl-amt">$30,000</span></div>
+        <div class="pl-row"><span>🥈 2nd place</span><span class="pl-amt">$5,000</span></div>
+        <div class="pl-row"><span>🥉 3rd place</span><span class="pl-amt">$3,000</span></div>
+        <div class="pl-row"><span>4th place</span><span class="pl-amt">$2,000</span></div>
+        <div class="pl-row"><span>5–10th place</span><span class="pl-amt">$1,000 each</span></div>
+      </div>
+      <div class="track-req">
+        <strong>Entry requirements</strong>
+        New STD or PRO account · Equity ≥ $500 · Ranked on rate of return (net equity ÷ cumulative deposits) · Signal account registration required
+      </div>
+      <a href="#" class="track-cta outline">Enter Rising Star →</a>
+    </div>
+  </div>
+</div>
+
+<!-- LIVE LEADERBOARD -->
+<div class="section-wrap" style="padding-top:0;">
+  <div class="sh">Live standings — Season 3 · Day 22 of 30<span><a href="#">Full leaderboard →</a></span></div>
+  <div class="lb-wrap">
+    <!-- Elite -->
+    <div class="lb-block">
+      <div class="lb-head">
+        <span class="lb-head-title">Elite Championship</span>
+        <span class="lb-timer">8 days remaining</span>
+      </div>
+      <div class="lb-row">
+        <div class="lb-rank gold">1</div><span class="lb-flag">🇻🇳</span>
+        <span class="lb-name">Trader_Nguyen_88</span>
+        <span class="lb-val profit">+$881,240</span>
+        <div class="follow-btn">Follow</div>
+      </div>
+      <div class="lb-row">
+        <div class="lb-rank silver">2</div><span class="lb-flag">🇹🇭</span>
+        <span class="lb-name">BangkokAlpha</span>
+        <span class="lb-val profit">+$432,880</span>
+        <div class="follow-btn">Follow</div>
+      </div>
+      <div class="lb-row">
+        <div class="lb-rank bronze">3</div><span class="lb-flag">🇮🇩</span>
+        <span class="lb-name">GoldHunter_ID</span>
+        <span class="lb-val profit">+$287,500</span>
+        <div class="follow-btn">Follow</div>
+      </div>
+      <div class="lb-row">
+        <div class="lb-rank">4</div><span class="lb-flag">🇲🇾</span>
+        <span class="lb-name">KLTrader_Pro</span>
+        <span class="lb-val profit">+$198,300</span>
+        <div class="follow-btn">Follow</div>
+      </div>
+      <div class="lb-row">
+        <div class="lb-rank">5</div><span class="lb-flag">🇿🇦</span>
+        <span class="lb-name">JohannesburgFX</span>
+        <span class="lb-val profit">+$144,200</span>
+        <div class="follow-btn">Follow</div>
+      </div>
+      <div class="lb-footer2">
+        <span>Ranked by net profit</span>
+        <a href="#">All 10 positions →</a>
+      </div>
+    </div>
+    <!-- Rising Star -->
+    <div class="lb-block">
+      <div class="lb-head">
+        <span class="lb-head-title">Rising Star</span>
+        <span class="lb-timer">8 days remaining</span>
+      </div>
+      <div class="lb-row">
+        <div class="lb-rank gold">1</div><span class="lb-flag">🇵🇭</span>
+        <span class="lb-name">ManilaTrader_88</span>
+        <span class="lb-val ror">+2,840%</span>
+        <div class="follow-btn">Follow</div>
+      </div>
+      <div class="lb-row">
+        <div class="lb-rank silver">2</div><span class="lb-flag">🇳🇬</span>
+        <span class="lb-name">Lagos_Forex_King</span>
+        <span class="lb-val ror">+1,934%</span>
+        <div class="follow-btn">Follow</div>
+      </div>
+      <div class="lb-row">
+        <div class="lb-rank bronze">3</div><span class="lb-flag">🇦🇷</span>
+        <span class="lb-name">BuenosAlpha</span>
+        <span class="lb-val ror">+1,288%</span>
+        <div class="follow-btn">Follow</div>
+      </div>
+      <div class="lb-row">
+        <div class="lb-rank">4</div><span class="lb-flag">🇻🇳</span>
+        <span class="lb-name">HanoiGold_22</span>
+        <span class="lb-val ror">+942%</span>
+        <div class="follow-btn">Follow</div>
+      </div>
+      <div class="lb-row">
+        <div class="lb-rank">5</div><span class="lb-flag">🇮🇩</span>
+        <span class="lb-name">Surabaya_Pro</span>
+        <span class="lb-val ror">+714%</span>
+        <div class="follow-btn">Follow</div>
+      </div>
+      <div class="lb-footer2">
+        <span>Ranked by rate of return</span>
+        <a href="#">All 10 positions →</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- COPY TRADING BRIDGE -->
+<div class="section-wrap" style="padding-top:0;">
+  <div class="copy-bridge">
+    <div>
+      <h2 class="cb-title">Not competing? Follow the champions instead — free.</h2>
+      <p class="cb-desc">
+        Every competitor must register as a signal account in EBC's copy-trading community. This means you can watch every trade in real time, study their entry and exit logic, and follow any signal with one tap. S1 and S2 champion signals remain live — including the trader who posted 11,630.98% in 30 days.
+      </p>
+    </div>
+    <div class="cb-cta-wrap">
+      <a href="#" class="cb-cta cb-cta-primary">Browse competition signals</a>
+      <a href="#" class="cb-cta cb-cta-secondary">How copy trading works</a>
+      <div class="cb-note">Free to follow · No subscription required<br>Signal providers earn up to 18% p.a. in management fees</div>
+    </div>
+  </div>
+</div>
+
+<!-- PAST RESULTS -->
+<div class="section-wrap" style="padding-top:0;">
+  <div class="sh">Historical results — independently auditable<span><a href="#">Full data &amp; press kit →</a></span></div>
+  <div class="past-grid">
+    <div class="past-card">
+      <div class="past-season">Season 2 · March–May 2025</div>
+      <div class="past-title">Million Dollar Trading Challenge II</div>
+      <div class="past-stat">11,630.98%</div>
+      <div class="past-stat-label">Champion return in 30 trading days<br>Awarded at FC Barcelona's Camp Nou Museum</div>
+      <div class="past-meta">324 profitable accounts. Top-10 average rate of return: 3,472.91%. Champion chose the $1,000,000 trading account. Award ceremony held at FC Barcelona's Camp Nou Museum — the first trading competition ever held there.</div>
+      <div class="past-links">
+        <a href="#" class="past-link">Full story →</a>
+        <span class="past-signal"><span class="signal-dot"></span> Signal live</span>
+      </div>
+    </div>
+    <div class="past-card">
+      <div class="past-season">Season 1 · 2024</div>
+      <div class="past-title">Million Dollar Trading Challenge I</div>
+      <div class="past-stat">$200,000</div>
+      <div class="past-stat-label">Champion cash prize<br>First-ever EBC Million Dollar Competition</div>
+      <div class="past-meta">The inaugural competition that established the format — two tracks, public signal transparency, and direct copy-trading integration. Results are fully audited and available for download.</div>
+      <div class="past-links">
+        <a href="#" class="past-link">View results →</a>
+        <span class="past-signal"><span class="signal-dot"></span> Signal live</span>
+      </div>
+    </div>
+    <div class="past-card">
+      <div class="past-season">Regional · 2025</div>
+      <div class="past-title">Trading Cup LATAM</div>
+      <div class="past-stat">LATAM</div>
+      <div class="past-stat-label">Regional competition<br>Mexico · Colombia · Argentina</div>
+      <div class="past-meta">EBC's first regional competition, targeted at Latin American traders and held in conjunction with EBC's iFX EXPO LATAM presence. Winners' signals remain available to follow in the copy-trading community.</div>
+      <div class="past-links">
+        <a href="#" class="past-link">View results →</a>
+        <span class="past-signal"><span class="signal-dot"></span> Signal live</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- REFERRAL -->
+<div class="section-wrap" style="padding-top:0; padding-bottom:40px;">
+  <div class="sh">Referral programme</div>
+  <div class="ref-block">
+    <div>
+      <h2 class="ref-title">Invite a trader. Earn up to $300.</h2>
+      <p class="ref-desc">There is no limit to the number of traders you can refer, and no cap on total earnings. Rewards are paid within 7 working days after the competition ends.</p>
+      <a href="#" class="ref-cta" style="margin-top:16px; display:inline-block;">Get your referral link →</a>
+    </div>
+    <div class="ref-tiers">
+      <div class="ref-tier">
+        <span class="ref-tier-name">Rising Star referral</span>
+        <span class="ref-tier-amt">$30</span>
+      </div>
+      <div class="ref-tier">
+        <span class="ref-tier-name">Elite Championship referral</span>
+        <span class="ref-tier-amt">$300</span>
+      </div>
+      <div style="font-family:'Arial',sans-serif; font-size:11px; color:var(--ink-light); line-height:1.5; padding:10px 0;">
+        Maximum $300 per referee if competing in both tracks. Referral recognised via invite link only — referee must not transfer IB before competition ends.
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RULES -->
+<div class="section-wrap" style="padding-top:0; background:var(--cream); padding-bottom:40px;">
+  <div class="sh" style="margin-bottom:16px;">Key rules &amp; eligibility</div>
+  <div class="rules-grid">
+    <div class="rule-item"><strong>Eligible account types</strong>STD and PRO trading accounts only. PAMM accounts and Islamic accounts are not eligible for either track.</div>
+    <div class="rule-item"><strong>Signal account requirement</strong>All participating accounts must be registered as signal accounts in EBC's copy-trading community. Accounts do not need to be open to followers.</div>
+    <div class="rule-item"><strong>Multiple accounts</strong>Participants may enter with more than one account. Only the best-performing account is counted for ranking purposes.</div>
+    <div class="rule-item"><strong>Position limits (Elite)</strong>A maximum of 100 open lots at any time. This applies to Elite Championship participants only.</div>
+    <div class="rule-item"><strong>Prohibited activity</strong>Hedging between multiple accounts to improve return artificially is strictly prohibited and will result in disqualification.</div>
+    <div class="rule-item"><strong>Force majeure</strong>Orders placed during server outages or erroneous quote events are considered invalid and will not count toward ranking.</div>
+  </div>
+</div>
+
+<!-- DISCLAIMER -->
+<div class="disclaimer">
+  <strong>Risk warning and regulatory disclosure:</strong> Trading contracts for difference (CFDs) involves significant risk and is not suitable for all investors. Past competition results — including the 11,630.98% S2 champion return — are historical and do not guarantee future results. The "signal provider management fee" mechanism allows signal providers to earn fees when followers copy their trades; this is not a guaranteed income or investment return. EBC Financial Group (UK) Limited is authorised and regulated by the Financial Conduct Authority (Reference: 927552). Client funds are held in segregated accounts at Barclays Bank. Please read the full risk disclosure before participating.
+</div>
+
+</body>
+</html>
